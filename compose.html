@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Compose - Webmail</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <h1>Webmail</h1>
+    <a href="inbox.html" class="btn">Inbox</a>
+  </nav>
+
+  <div class="container" style="padding: 30px; max-width: 800px;">
+    <h2>New Message</h2>
+    <input type="email" id="to" placeholder="To: email@example.com" required>
+    <input type="text" id="subject" placeholder="Subject" required>
+    <textarea id="body" rows="18" placeholder="Write your message..."></textarea>
+    <input type="file" id="attachment" style="margin: 15px 0;">
+    <button class="btn" onclick="sendEmail()">Send Email</button>
+  </div>
+
+  <script>
+    // Auto-fill if replying
+    window.onload = () => {
+      if (localStorage.getItem('replyTo')) {
+        document.getElementById('to').value = localStorage.getItem('replyTo');
+        document.getElementById('subject').value = localStorage.getItem('replySubject');
+        document.getElementById('body').value = localStorage.getItem('replyBody');
+        
+        localStorage.removeItem('replyTo');
+        localStorage.removeItem('replySubject');
+        localStorage.removeItem('replyBody');
+      }
+    };
+
+    async function sendEmail() {
+      const formData = new FormData();
+      formData.append('to', document.getElementById('to').value);
+      formData.append('subject', document.getElementById('subject').value);
+      formData.append('body', document.getElementById('body').value);
+
+      const fileInput = document.getElementById('attachment');
+      if (fileInput.files[0]) formData.append('attachment', fileInput.files[0]);
+
+      const res = await fetch('http://localhost:3000/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
+        body: formData
+      });
+
+      const data = await res.json();
+      alert(data.message || data.error);
+      if (res.ok) window.location.href = 'inbox.html';
+    }
+  </script>
+</body>
+</html>

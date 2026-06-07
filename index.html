@@ -1,0 +1,39 @@
+<nav>
+  <h1>Webmail</h1>
+  <div>
+    <a href="compose.html" class="btn">Compose</a>
+    <button class="btn" onclick="switchFolder('inbox')">Inbox</button>
+    <button class="btn" onclick="switchFolder('sent')">Sent</button>
+    <button class="btn" onclick="switchFolder('starred')">Starred</button>
+    <button class="btn" onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="container">
+  <input type="text" id="search" class="search-bar" placeholder="Search emails... (Press Enter)" onkeypress="if(event.key==='Enter') searchEmails()">
+  <h2 id="folderTitle" style="padding:10px 20px;">Inbox</h2>
+  <ul id="emailList" class="email-list"></ul>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="emailModal">
+  <div class="modal-content">
+    <button onclick="closeModal()" style="position:absolute;top:15px;right:20px;font-size:24px;background:none;border:none;cursor:pointer;">✕</button>
+    
+    <h2 id="modalSubject"></h2>
+    <p><strong>From:</strong> <span id="modalFrom"></span></p>
+    <p><strong>To:</strong> <span id="modalTo"></span></p>
+    <p><strong>Date:</strong> <span id="modalDate"></span></p>
+    
+    <div id="modalAttachment" class="attachment"></div>
+    
+    <hr>
+    <p id="modalBody" style="white-space: pre-wrap; line-height:1.7;"></p>
+    
+    <div style="margin-top:20px;">
+      <button onclick="toggleStar()" id="starBtn" class="btn">⭐ Star</button>
+      <button onclick="replyToEmail()" class="btn">Reply</button>
+      <button onclick="deleteCurrentEmail()" class="btn" style="background:#d93025;">Delete</button>
+    </div>
+  </div>
+</div>
